@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مزارع الكينج 👑 | عن المزرعة</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body data-page="about">
+    <div id="loader"><div class="spinner"></div></div>
+
+    <nav>
+        <div class="logo">مزارع الكينج 👑</div>
+        <ul class="nav-links">
+            <li><a href="/">الرئيسية</a></li>
+            <li><a href="/cattle">العجول</a></li>
+            <li><a href="/meat">اللحوم</a></li>
+            <li><a href="/poultry">الدواجن</a></li>
+            <li><a href="/sheep">الخرفان</a></li>
+            <li><a href="/about" class="active">عن المزرعة</a></li>
+            <li><a href="/contact">تواصل معنا</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero" style="height: 50vh; background-image: url('{{ url_for('static', filename='images/owner.jpg') }}');">
+        <h1>حكاية مزارع الكينج 👑</h1>
+    </header>
+
+    <section>
+        <div class="contact-container">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <img src="{{ url_for('static', filename='images/owner.jpg') }}" alt="صاحب المزرعة" style="width: 250px; height: 250px; border-radius: 50%; object-fit: cover; border: 4px solid var(--secondary-color); box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);">
+            </div>
+            <h2 class="section-title" style="font-size: 2rem; margin-top: 1rem;">من نحن؟</h2>
+            <p style="text-align: center; font-size: 1.2rem; margin-bottom: 2rem;">إحنا مزارع الكينج، متخصصين في بيع العجول واللحوم والدواجن والخرفان بأعلى جودة وأسعار تنافسية تناسب السوق المصري، وبنوفر منتجات طازة وخدمة محترمة لعملائنا.</p>
+            
+            <div class="products-grid" style="grid-template-columns: repeat(2, 1fr); margin-top: 3rem;">
+                <div class="card" style="padding: 2rem; text-align: center;">
+                    <h3 style="color: var(--secondary-color);">الجودة</h3>
+                    <p>أعلاف طبيعية 100% ورقابة بيطرية مستمرة.</p>
+                </div>
+                <div class="card" style="padding: 2rem; text-align: center;">
+                    <h3 style="color: var(--secondary-color);">الثقة</h3>
+                    <p>أمانة في التعامل وصدق في الأوزان والسلالات.</p>
+                </div>
+                <div class="card" style="padding: 2rem; text-align: center;">
+                    <h3 style="color: var(--secondary-color);">السرعة</h3>
+                    <p>توصيل سريع وخدمة عملاء على مدار الساعة.</p>
+                </div>
+                <div class="card" style="padding: 2rem; text-align: center;">
+                    <h3 style="color: var(--secondary-color);">أفضل الأسعار</h3>
+                    <p>عروض وخصومات حقيقية طول السنة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <h2>مزارع الكينج 👑</h2>
+            <p>&copy; 2024 جميع الحقوق محفوظة لمزارع الكينج. | <a href="/admin" style="color: var(--secondary-color); text-decoration: none;">لوحة التحكم</a></p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

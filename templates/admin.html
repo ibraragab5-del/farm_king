@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم | مزارع الكينج 👑</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .admin-container { padding: 8rem 5% 5rem; max-width: 1200px; margin: 0 auto; }
+        .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; border-bottom: 2px solid var(--secondary-color); padding-bottom: 1rem; }
+        .admin-tabs { display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
+        .tab-btn { padding: 0.8rem 1.5rem; background: var(--card-bg); border: 1px solid #333; color: #fff; cursor: pointer; border-radius: 10px; font-weight: 600; transition: var(--transition); }
+        .tab-btn.active { background: var(--secondary-color); color: var(--accent-color); border-color: var(--secondary-color); }
+        
+        .add-product-form { background: var(--card-bg); padding: 2rem; border-radius: 15px; border: 1px solid var(--secondary-color); margin-bottom: 3rem; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; }
+        
+        .admin-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.5rem; }
+        .admin-card { background: var(--card-bg); padding: 1rem; border-radius: 10px; border: 1px solid #333; position: relative; }
+        .delete-btn { background: #ff4d4d; color: white; border: none; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer; margin-top: 1rem; width: 100%; font-weight: 700; }
+        .delete-btn:hover { background: #cc0000; }
+    </style>
+</head>
+<body data-page="admin">
+    <nav>
+        <div class="logo">مزارع الكينج 👑</div>
+        <ul class="nav-links">
+            <li><a href="/">الرئيسية</a></li>
+            <li><a href="/admin" class="active">لوحة التحكم</a></li>
+            <li><a href="/logout" style="color: #ff4d4d;">تسجيل الخروج 🚪</a></li>
+        </ul>
+    </nav>
+
+    <div class="admin-container">
+        <div class="admin-header">
+            <h1>إدارة المنتجات 🛠️</h1>
+            <p>أهلاً بك يا كينج، تحكم في مزرعتك من هنا.</p>
+        </div>
+
+        <div class="admin-tabs">
+            <button class="tab-btn active" onclick="switchCategory('cattle', this)">العجول</button>
+            <button class="tab-btn" onclick="switchCategory('sheep', this)">الخرفان</button>
+            <button class="tab-btn" onclick="switchCategory('meat', this)">اللحوم</button>
+            <button class="tab-btn" onclick="switchCategory('poultry', this)">الدواجن</button>
+        </div>
+
+        <div class="add-product-form">
+            <h3>إضافة منتج جديد لـ <span id="current-category-name" style="color: var(--secondary-color);">العجول</span></h3>
+            <form id="admin-add-form" style="margin-top: 1.5rem;">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>اسم المنتج</label>
+                        <input type="text" id="add-name" required placeholder="مثلاً: خروف برقي">
+                    </div>
+                    <div class="form-group">
+                        <label>السعر (جنيه)</label>
+                        <input type="number" id="add-price" required>
+                    </div>
+                    <div class="form-group">
+                        <label>الوزن (اختياري)</label>
+                        <input type="text" id="add-weight" placeholder="مثلاً: 50 كجم">
+                    </div>
+                    <div class="form-group">
+                        <label>صورة المنتج</label>
+                        <input type="file" id="add-image-file" accept="image/*" required>
+                    </div>
+                </div>
+                <div class="form-group" style="margin-top: 1rem;">
+                    <label>الوصف</label>
+                    <textarea id="add-description" rows="2" required placeholder="وصف سريع للمنتج..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn" style="margin-top: 1rem;">إضافة المنتج للمزرعة 🔥</button>
+            </form>
+        </div>
+
+        <div id="admin-products-list" class="admin-list">
+            <!-- سيتم تحميل المنتجات هنا -->
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script>
+        let currentCategory = 'cattle';
+
+        async function switchCategory(cat, btn) {
+            currentCategory = cat;
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            
+            const names = {'cattle': 'العجول', 'sheep': 'الخرفان', 'meat': 'اللحوم', 'poultry': 'الدواجن'};
+            document.getElementById('current-category-name').innerText = names[cat];
+            
+            loadAdminProducts();
+        }
+
+        async function loadAdminProducts() {
+            const list = document.getElementById('admin-products-list');
+            list.innerHTML = '<p style="grid-column: 1/-1; text-align: center;">جاري تحميل منتجات القسم...</p>';
+            
+            try {
+                const response = await fetch(`/api/${currentCategory}`);
+                const products = await response.json();
+                
+                list.innerHTML = '';
+                if(products.length === 0) {
+                    list.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #888;">مفيش منتجات في القسم ده يا كينج.</p>';
+                    return;
+                }
+
+                products.forEach(p => {
+                    const card = document.createElement('div');
+                    card.className = 'admin-card';
+                    card.innerHTML = `
+                        <img src="${p.image}" style="width: 100%; height: 150px; object-fit: cover; border-radius: 5px;">
+                        <h4 style="margin: 0.8rem 0 0.3rem;">${p.name}</h4>
+                        <p style="color: var(--secondary-color); font-weight: 700;">${p.price.toLocaleString()} جنيه</p>
+                        <button class="delete-btn" onclick="deleteProduct(${p.id})">حذف المنتج 🗑️</button>
+                    `;
+                    list.appendChild(card);
+                });
+            } catch (e) {
+                showToast('مشكلة في التحميل', 'error');
+            }
+        }
+
+        async function deleteProduct(id) {
+            if(!confirm('متأكد إنك عايز تمسح المنتج ده؟')) return;
+            
+            try {
+                const response = await fetch('/api/admin/delete', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ category: currentCategory, id: id })
+                });
+                
+                const result = await response.json();
+                showToast(result.message, 'success');
+                loadAdminProducts();
+            } catch (e) {
+                showToast('فشل المسح', 'error');
+            }
+        }
+
+        document.getElementById('admin-add-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+            submitBtn.innerText = 'جاري الحفظ... ⏳';
+
+            const imageFile = document.getElementById('add-image-file').files[0];
+            let imageUrl = '';
+
+            try {
+                // 1. Upload Image
+                const formData = new FormData();
+                formData.append('image', imageFile);
+                
+                const uploadRes = await fetch('/api/admin/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const uploadResult = await uploadRes.json();
+                if(uploadResult.status !== 'success') {
+                    throw new Error(uploadResult.message);
+                }
+                
+                imageUrl = uploadResult.url;
+
+                // 2. Add Product
+                const product = {
+                    name: document.getElementById('add-name').value,
+                    price: parseInt(document.getElementById('add-price').value),
+                    weight: document.getElementById('add-weight').value,
+                    image: imageUrl,
+                    description: document.getElementById('add-description').value
+                };
+                
+                const response = await fetch('/api/admin/add', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ category: currentCategory, product: product })
+                });
+                
+                const result = await response.json();
+                showToast(result.message, 'success');
+                document.getElementById('admin-add-form').reset();
+                loadAdminProducts();
+            } catch (e) {
+                showToast(e.message || 'فشل الإضافة', 'error');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = 'إضافة المنتج للمزرعة 🔥';
+            }
+        });
+
+        // Load initial
+        loadAdminProducts();
+    </script>
+</body>
+</html>

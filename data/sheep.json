@@ -1,0 +1,42 @@
+[
+    {
+        "id": 2,
+        "name": "خروف بلدي تسمين",
+        "price": 9500,
+        "weight": "55 كجم",
+        "description": "خروف بلدي تربية ريفية، مليان لحم ومثالي للذبح في المناسبات.",
+        "image": "/static/images/p8.jpg"
+    },
+    {
+        "id": 3,
+        "name": "خروف رحماني",
+        "price": 11000,
+        "weight": "60 كجم",
+        "description": "سلالة الرحماني المشهورة، حجم كبير وجودة لحم ممتازة جداً.",
+        "image": "/static/images/p9.jpg"
+    },
+    {
+        "id": 4,
+        "name": "خروف أوسيمي",
+        "price": 10500,
+        "weight": "58 كجم",
+        "description": "خروف أوسيمي فلاحي أصلي، تربية على البرسيم والذرة، طعمه سكر.",
+        "image": "/static/images/p10.jpg"
+    },
+    {
+        "id": 5,
+        "name": "نعجة للتربية",
+        "price": 7500,
+        "weight": "45 كجم",
+        "description": "نعجة صحتها ممتازة وجاهزة للتربية والإنتاج، مطعمة ضد كل الأمراض.",
+        "image": "https://images.unsplash.com/photo-1524024973431-2ad916746881?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+        "id": 10,
+        "name": "خروف برقي ملكي",
+        "price": 14000,
+        "weight": "55 كجم",
+        "description": "أفضل خروف برقي في المزرعة، جودة ملوك وطعم لا ينسى.",
+        "image": "/static/images/p11.jpg"
+    }
+]

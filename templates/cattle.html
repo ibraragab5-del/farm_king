@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مزارع الكينج 👑 | العجول</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body data-page="cattle">
+    <div id="loader"><div class="spinner"></div></div>
+
+    <nav>
+        <div class="logo">مزارع الكينج 👑</div>
+        <ul class="nav-links">
+            <li><a href="/">الرئيسية</a></li>
+            <li><a href="/cattle" class="active">العجول</a></li>
+            <li><a href="/meat">اللحوم</a></li>
+            <li><a href="/poultry">الدواجن</a></li>
+            <li><a href="/sheep">الخرفان</a></li>
+            <li><a href="/about">عن المزرعة</a></li>
+            <li><a href="/contact">تواصل معنا</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero" style="height: 60vh; background-image: url('https://images.unsplash.com/photo-1570042225831-d98fa7577f1e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');">
+        <h1>قسم العجول الفاخرة 🐄</h1>
+        <p>نخبة من أفضل السلالات، أوزان مثالية وتربية طبيعية بالكامل.</p>
+    </header>
+
+    <section>
+        <h2 class="section-title">المتوفر حالياً في المزرعة</h2>
+        <div id="products-container" class="products-grid">
+            <!-- Products will be loaded here by script.js -->
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <h2>مزارع الكينج 👑</h2>
+            <p>&copy; 2024 جميع الحقوق محفوظة لمزارع الكينج. | <a href="/admin" style="color: var(--secondary-color); text-decoration: none;">لوحة التحكم</a></p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

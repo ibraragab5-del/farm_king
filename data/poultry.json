@@ -1,0 +1,37 @@
+[
+    {
+        "id": 1,
+        "name": "فراخ بلدي شمورت",
+        "price": 140,
+        "description": "فراخ بلدي تربية بيتي، طعم الشوربة منها حكاية ثانية خالص.",
+        "image": "https://images.unsplash.com/photo-1587593810167-a84920ea0781?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+        "id": 2,
+        "name": "فراخ بيضاء سوبر",
+        "price": 95,
+        "description": "أوزان كبيرة ولحم طري، متنقية بعناية من أفضل المزارع.",
+        "image": "https://images.unsplash.com/photo-1612170153139-6f881ff067e0?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+        "id": 3,
+        "name": "بط بلدي مسكوفي",
+        "price": 160,
+        "description": "بط مسكوفي أصلي، وزن تقيل ودسم مظبوط، ملك العزومات.",
+        "image": "/static/images/duck_muscovy.jpg"
+    },
+    {
+        "id": 4,
+        "name": "زوج حمام جامبو",
+        "price": 180,
+        "description": "حمام محشي أو مشوي، حجم كبير وزغلول طازة.",
+        "image": "/static/images/pigeons_fresh.jpg"
+    },
+    {
+        "id": 5,
+        "name": "ديك رومي أبيض",
+        "price": 170,
+        "description": "رومي أوزان تبدأ من 10 كيلو، مثالي للمناسبات والاحتفالات الكبيرة.",
+        "image": "/static/images/p7.jpg"
+    }
+]

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مزارع الكينج 👑 | تواصل معنا</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body data-page="contact">
+    <div id="loader"><div class="spinner"></div></div>
+
+    <nav>
+        <div class="logo">مزارع الكينج 👑</div>
+        <ul class="nav-links">
+            <li><a href="/">الرئيسية</a></li>
+            <li><a href="/cattle">العجول</a></li>
+            <li><a href="/meat">اللحوم</a></li>
+            <li><a href="/poultry">الدواجن</a></li>
+            <li><a href="/sheep">الخرفان</a></li>
+            <li><a href="/about">عن المزرعة</a></li>
+            <li><a href="/contact" class="active">تواصل معنا</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero" style="height: 40vh; background-image: url('https://images.unsplash.com/photo-1516467508483-a7212febe31a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');">
+        <h1>تواصل مع الكينج 👑</h1>
+        <p>إحنا هنا عشان نرد على كل استفساراتك وطلباتك.</p>
+    </header>
+
+    <section>
+        <div class="contact-container">
+            <h2 class="section-title" style="font-size: 2rem;">سيب رسالتك هنا</h2>
+            <form id="contact-form">
+                <div class="form-group">
+                    <label for="name">الاسم</label>
+                    <input type="text" id="name" placeholder="اكتب اسمك يا بطل">
+                </div>
+                <div class="form-group">
+                    <label for="email">الإيميل</label>
+                    <input type="email" id="email" placeholder="بريدك الإلكتروني">
+                </div>
+                <div class="form-group">
+                    <label for="message">الرسالة</label>
+                    <textarea id="message" rows="5" placeholder="سيب رسالتك وهنرد عليك فوراً"></textarea>
+                </div>
+                <button type="submit" class="submit-btn">إرسال الرسالة</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <h2>مزارع الكينج 👑</h2>
+            <p>&copy; 2024 جميع الحقوق محفوظة لمزارع الكينج. | <a href="/admin" style="color: var(--secondary-color); text-decoration: none;">لوحة التحكم</a></p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
